@@ -60,7 +60,7 @@ def generate(version, sums, root):
   desc "Desktop IDE for Weirdware boards"
   homepage "https://app.weirdware.net/"
 
-  depends_on macos: ">= :ventura"
+  depends_on macos: :ventura
 
   app "Weirdware.app"
 end
