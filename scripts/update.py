@@ -17,7 +17,7 @@ def hashes(version):
         sums = {name: digest for digest, name in
                 (line.split() for line in response.read().decode("ascii").splitlines() if line)}
     result = {}
-    for product, hosts, suffix in [("weirdo", MAC + LINUX, "tar.xz"), ("Weirdware", MAC, "zip")]:
+    for product, hosts, suffix in [("weirdo", MAC + LINUX, "tar.xz"), ("Weirdo", MAC, "zip")]:
         for host in hosts:
             name = f"{product}-{version}-{host}.{suffix}"
             digest = sha256()
@@ -32,7 +32,7 @@ def hashes(version):
 
 def generate(version, sums, root):
     formula = ['class Weirdo < Formula',
-               '  desc "Build and upload projects for Weirdware boards"',
+               '  desc "Build and upload projects for Chiare and Diretta"',
                '  homepage "https://docs.weirdware.net/"',
                f'  version "{version}"',
                '  license any_of: ["MIT", "Apache-2.0"]']
@@ -51,18 +51,18 @@ def generate(version, sums, root):
   arch arm: "aarch64", intel: "x86_64"
 
   version "{version}"
-  sha256 arm:   "{sums["Weirdware", MAC[0]]}",
-         intel: "{sums["Weirdware", MAC[1]]}"
+  sha256 arm:   "{sums["Weirdo", MAC[0]]}",
+         intel: "{sums["Weirdo", MAC[1]]}"
 
-  url "{BASE}/v#{{version}}/Weirdware-#{{version}}-#{{arch}}-apple-darwin.zip"
-  name "Weirdware"
-  desc "Desktop IDE for Weirdware boards"
+  url "{BASE}/v#{{version}}/Weirdo-#{{version}}-#{{arch}}-apple-darwin.zip"
+  name "Weirdo"
+  desc "Desktop IDE for Chiare and Diretta"
   homepage "https://app.weirdware.net/"
 
   auto_updates true
   depends_on macos: :ventura
 
-  app "Weirdware.app"
+  app "Weirdo.app"
 end
 '''
     for path, data in [("Formula/weirdo.rb", "\n".join(formula) + "\n"), ("Casks/weirdo-desktop.rb", cask)]:
@@ -72,5 +72,5 @@ end
 
 if __name__ == "__main__":
     if len(sys.argv) != 2 or not re.fullmatch(r"\d+\.\d+\.\d+", sys.argv[1]):
-        raise SystemExit("Usage: python3 scripts/update.py 0.1.0")
+        raise SystemExit("Usage: python3 scripts/update.py 0.1.1")
     generate(sys.argv[1], hashes(sys.argv[1]), ROOT)
