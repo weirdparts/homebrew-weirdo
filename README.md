@@ -20,7 +20,7 @@ to try a starter project.
 ## Updating the tap
 
 After publishing the CLI, desktop downloads and `SHA256SUMS`, run
-`python3 scripts/update.py 0.1.1` with the published version. The script
+`python3 scripts/update.py 0.1.2` with the published version. The script
 downloads all six packages anonymously and verifies each checksum before
 writing the formula and cask. Review both files and test the packages before
 committing.

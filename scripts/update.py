@@ -72,5 +72,5 @@ end
 
 if __name__ == "__main__":
     if len(sys.argv) != 2 or not re.fullmatch(r"\d+\.\d+\.\d+", sys.argv[1]):
-        raise SystemExit("Usage: python3 scripts/update.py 0.1.1")
+        raise SystemExit("Usage: python3 scripts/update.py 0.1.2")
     generate(sys.argv[1], hashes(sys.argv[1]), ROOT)
