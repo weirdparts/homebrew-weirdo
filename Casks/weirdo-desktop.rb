@@ -1,9 +1,9 @@
 cask "weirdo-desktop" do
   arch arm: "aarch64", intel: "x86_64"
 
-  version "0.1.2"
-  sha256 arm:   "2634603a9dca965d20b003acd333a07d65c2285128645e9b1e604c92323bd916",
-         intel: "4e85aa6d093024167f13647ed919942269ac10085bc85a5e8aec5cb94f33fe62"
+  version "0.1.3"
+  sha256 arm:   "1411ed7d808015a3a8e285d2c0ba1675f443e947957f5b52611515a70f662e48",
+         intel: "5ae1f7c97177cf832d14cf47512ba4cc5b9f6c23dd9d531ddca4b046d542154f"
 
   url "https://github.com/weirdparts/weirdo/releases/download/v#{version}/Weirdo-#{version}-#{arch}-apple-darwin.zip"
   name "Weirdo"
