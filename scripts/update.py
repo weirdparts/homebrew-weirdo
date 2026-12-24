@@ -54,8 +54,7 @@ def generate(version, sums, root):
   sha256 arm:   "{sums["Weirdware", MAC[0]]}",
          intel: "{sums["Weirdware", MAC[1]]}"
 
-  url "{BASE}/v#{{version}}/Weirdware-#{{version}}-#{{arch}}-apple-darwin.zip",
-      verified: "github.com/weirdparts/weirdo/"
+  url "{BASE}/v#{{version}}/Weirdware-#{{version}}-#{{arch}}-apple-darwin.zip"
   name "Weirdware"
   desc "Desktop IDE for Weirdware boards"
   homepage "https://app.weirdware.net/"
