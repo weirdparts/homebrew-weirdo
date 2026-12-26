@@ -1,30 +1,30 @@
 class Weirdo < Formula
   desc "Build and upload projects for Logica and Diretta"
   homepage "https://docs.weirdware.net/"
-  version "0.1.3"
+  version "0.1.4"
   license any_of: ["MIT", "Apache-2.0"]
 
   on_macos do
     on_arm do
       url "https://github.com/weirdparts/weirdo/releases/download/v#{version}/weirdo-#{version}-aarch64-apple-darwin.tar.xz"
-      sha256 "cd465968a6b84cb4f5cbeac97ae9321855f06d8efc21d81b6c3169f275027074"
+      sha256 "5dc7ecf2f9201e048bd85e390d3bbebb2d429b2689cfeee42f98c8b024e49751"
     end
 
     on_intel do
       url "https://github.com/weirdparts/weirdo/releases/download/v#{version}/weirdo-#{version}-x86_64-apple-darwin.tar.xz"
-      sha256 "60e62ca78b0d46a4540ba72b6d6bcbcd198500e9d5650d71fd43d0ea327bd806"
+      sha256 "cda24dc549e303aee7233c766c409dbcc81d79df8b51e53ba96c4f89911664f2"
     end
   end
 
   on_linux do
     on_arm do
       url "https://github.com/weirdparts/weirdo/releases/download/v#{version}/weirdo-#{version}-aarch64-unknown-linux-gnu.tar.xz"
-      sha256 "3a97dfb99f8c5ef88d4cf76df91bab6eea1a8054e3043e17e70abe74061ecfc0"
+      sha256 "484626ebe9d6322c7596847ea0d662d74d824139c5decae455801ace598aae32"
     end
 
     on_intel do
       url "https://github.com/weirdparts/weirdo/releases/download/v#{version}/weirdo-#{version}-x86_64-unknown-linux-gnu.tar.xz"
-      sha256 "567fc05895c0d363c98b07ab41280e94428c441ef60d504ef98791ea2a0255b1"
+      sha256 "5187c5c2a0624292c3f1528838afe956eac19abe3fbb57e21830f523c0ca5acd"
     end
   end
 
@@ -33,7 +33,7 @@ class Weirdo < Formula
   end
 
   test do
-    system bin/"weirdo", "init", "blink", "--board", "chiare", "--runtime", "rust"
+    system bin/"weirdo", "init", "blink", "--board", "logica", "--runtime", "rust"
     assert_path_exists testpath/"blink/weird.toml"
   end
 end
