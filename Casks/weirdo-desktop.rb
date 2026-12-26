@@ -7,7 +7,7 @@ cask "weirdo-desktop" do
 
   url "https://github.com/weirdparts/weirdo/releases/download/v#{version}/Weirdo-#{version}-#{arch}-apple-darwin.zip"
   name "Weirdo"
-  desc "Desktop IDE for Chiare and Diretta"
+  desc "Desktop IDE for Logica and Diretta"
   homepage "https://app.weirdware.net/"
 
   auto_updates true

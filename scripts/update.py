@@ -32,7 +32,7 @@ def hashes(version):
 
 def generate(version, sums, root):
     formula = ['class Weirdo < Formula',
-               '  desc "Build and upload projects for Chiare and Diretta"',
+               '  desc "Build and upload projects for Logica and Diretta"',
                '  homepage "https://docs.weirdware.net/"',
                f'  version "{version}"',
                '  license any_of: ["MIT", "Apache-2.0"]']
@@ -45,7 +45,7 @@ def generate(version, sums, root):
                         "    end", ""]
         formula[-1] = "  end"
     formula += ["", "  def install", '    bin.install "weirdo"', "  end", "",
-                "  test do", '    system bin/"weirdo", "init", "blink", "--board", "chiare", "--runtime", "rust"',
+                "  test do", '    system bin/"weirdo", "init", "blink", "--board", "logica", "--runtime", "rust"',
                 '    assert_path_exists testpath/"blink/weird.toml"', "  end", "end"]
     cask = f'''cask "weirdo-desktop" do
   arch arm: "aarch64", intel: "x86_64"
@@ -56,7 +56,7 @@ def generate(version, sums, root):
 
   url "{BASE}/v#{{version}}/Weirdo-#{{version}}-#{{arch}}-apple-darwin.zip"
   name "Weirdo"
-  desc "Desktop IDE for Chiare and Diretta"
+  desc "Desktop IDE for Logica and Diretta"
   homepage "https://app.weirdware.net/"
 
   auto_updates true

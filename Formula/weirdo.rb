@@ -1,5 +1,5 @@
 class Weirdo < Formula
-  desc "Build and upload projects for Chiare and Diretta"
+  desc "Build and upload projects for Logica and Diretta"
   homepage "https://docs.weirdware.net/"
   version "0.1.3"
   license any_of: ["MIT", "Apache-2.0"]
